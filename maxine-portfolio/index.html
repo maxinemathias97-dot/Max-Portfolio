@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxine Mathias Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a communications and social media specialist. Visitors scroll through three case studies with results, a grid of projects that open into pop-ups with image and video galleries and details, an about section and contact details. Bold blue colour fields, large images of real campaign work, and coral highlights. Its editor can switch on an edit mode to change text and replace pictures in place, or export the whole site as a zip, and visitors can download a CV as a PDF. Also called a comms portfolio, personal site or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE personal website: confident, warm, editorial
+   IDEA a printed portfolio magazine: each project a large plate with its numbers in the margin
+   PICTURE her real work, cropped large, in a mosaic and full-width plates
+   COLOUR her own brand blue as the dominant field, coral accent, warm white ground
+   TYPE Hanken Grotesk 800 display + Hanken Grotesk text
+   LAYOUT title across the top, work mosaic beneath, then full-width bands per case study; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1720);--ink:light-dark(#14212e,#eef2f6);--soft:light-dark(#4b5a68,#a9b6c3);--blue:light-dark(#1f5f99,#2a6fae);--deep:light-dark(#163f66,#0b2742);--coral:light-dark(#e0603f,#ff8a6a);--line:light-dark(#e2ddd4,#26333f);--card:light-dark(#ffffff,#16212c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.q{background:color-mix(in srgb,var(--coral) 16%,transparent);border-bottom:2px dashed var(--coral);padding:0 .25em;border-radius:3px;font-style:normal}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:var(--coral);color:#fff;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);flex-wrap:wrap}
+nav b{font-size:18px;font-weight:800;letter-spacing:-.01em}
+nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;display:inline-block}
+nav a:hover{color:var(--blue)}
+</style>
+<nav><div class="wrap"><b>Maxine Mathias</b><ul><li><a href="#work">Case studies</a></li><li><a href="#more">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<style>
+.hero .wrap{display:grid;gap:clamp(24px,3vw,40px)}
+.hero h1{font-size:clamp(32px,4.6vw,56px);font-weight:800;max-width:18ch}
+.hero h1 span{color:var(--blue)}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:60ch;margin:0}
+.mosaic{display:grid;grid-template-columns:2fr 1.2fr 1.2fr;grid-template-rows:repeat(2,minmax(0,clamp(130px,17vw,230px)));gap:10px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.mosaic .a{grid-row:span 2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;border-top:2px solid var(--ink)}
+.stats div{padding:18px 20px 4px 0}
+.stats strong{display:block;font-size:clamp(36px,4.4vw,54px);font-weight:800;color:var(--blue);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.stats span{color:var(--soft);font-size:15px}
+@media(max-width:600px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,130px)}.mosaic .a{grid-column:span 2;grid-row:auto}}
+</style>
+<style>
+.cover{position:relative;overflow:hidden;min-height:min(88svh,860px);display:flex;align-items:center;padding:clamp(48px,8vw,120px) max(6vw,16px);background:var(--bg)}
+.cover .glow{position:absolute;right:-18vw;bottom:-30vh;width:min(95vw,1100px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 62% 62%,#f39a2c 0%,#f2785f 30%,#f48fb1 55%,rgba(247,176,232,.55) 70%,rgba(255,255,255,0) 78%);filter:blur(28px);pointer-events:none}
+.cover .in{position:relative;z-index:1;max-width:1240px;width:100%;margin:0 auto}
+.cover h1{font-size:clamp(68px,15vw,200px);font-weight:800;line-height:.86;letter-spacing:-.045em;color:light-dark(#2a5f96,#6fa3d8);margin:0}
+.cover .pf{display:block;font-size:clamp(46px,9.5vw,124px);font-weight:600;letter-spacing:.005em;line-height:1;color:#f39a2c;margin:clamp(20px,3vw,40px) 0 0}
+.cover .sub{font-size:clamp(18px,2vw,26px);color:light-dark(#2a5f96,#a9c8e8);margin:clamp(18px,2.4vw,32px) 0 0;max-width:30ch;line-height:1.3}
+.cover .go{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(28px,4vw,48px);min-height:48px;padding:0 24px;border-radius:99px;background:#2a5f96;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.cover .go:hover{background:var(--deep)}
+.cover .go:focus-visible{outline:3px solid #f39a2c;outline-offset:3px}
+@media(max-width:700px){.cover{min-height:auto;padding-block:56px 72px}.cover .glow{right:-45vw;bottom:-20vh;width:140vw}}
+</style>
+<section class="cover" aria-label="Maxine Mathias portfolio">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="in">
+    <h1>Maxine<br>Mathias</h1>
+    <p class="pf">PORTFOLIO</p>
+    
+    <a class="go" href="#intro">See my work ↓</a>
+  </div>
+</section>
+
+<header class="band hero" id="intro"><div class="wrap">
+  <h1>Digital and social communications.</h1>
+  <p>I help organisations build trust and engagement online.</p>
+  <div class="mosaic">
+    <img class="a" src="img/kff-talk.jpg" alt="Kelp Forest Foundation banner at a panel event">
+    <img src="img/uploads/fb68ae7c7bf4617b1ec418a2cf2c427a.png" alt="Work sample">
+    <img src="img/uploads/bb7c1783fdf82fec4aa15b33d7e81fda.png" alt="Work sample">
+    <img src="img/uploads/52f23687ab35730d8b626362509afda9.png" alt="Work sample">
+    <img src="img/uploads/36ecf6077195f8ba2610557d6cb41e57.png" alt="Work sample">
+  </div>
+  <div class="stats">
+    <div><strong>525%</strong><span>Instagram audience growth over two years at Polycare</span></div>
+    <div><strong>2M+</strong><span>organic impressions for Burgeson's</span></div>
+    <div><strong>+29.6%</strong><span>engagement rate, Kelp Forest Foundation</span></div>
+  </div>
+</div></header>
+
+<style>
+.cs{border-top:1px solid var(--line)}
+.cs.blue{background:var(--blue);color:#fff;border:0}
+.cs.deep{background:var(--deep);color:#fff;border:0}
+.cs .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:clamp(20px,3vw,36px)}
+.cs .label{font-size:15px;font-weight:600;opacity:.8;margin:0 0 8px}
+.cs h2{font-size:clamp(32px,4.4vw,52px);font-weight:800}
+.cs .role{font-size:15px;opacity:.85;text-align:right}
+.plate{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:clamp(24px,3vw,40px)}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:6px;background:#fff}
+.plate.one{grid-template-columns:1fr}
+.plate:has(>:nth-child(3)){grid-template-columns:1.4fr 1fr 1.1fr;align-items:stretch}
+.plate .pbw{height:100%;min-height:0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.plate .pbw img{flex:1;min-height:0;width:100%;height:auto;object-fit:cover;object-position:50% 0;border-radius:0;background:#fff}
+@media(max-width:860px){.plate:has(>:nth-child(3)){grid-template-columns:1fr 1fr}.plate:has(>:nth-child(3))>:first-child{grid-column:1/-1}}
+.cols{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:clamp(20px,3vw,44px)}
+.cols h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.cols p,.cols ul{margin:0 0 12px;font-size:16px}
+.cols ul{padding-left:1.1em}
+.cols li{margin-bottom:6px}
+.res{list-style:none;padding:0!important}
+.res li{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding:10px 0;margin:0!important;display:flex;gap:14px;align-items:baseline}
+.res b{font-size:26px;font-weight:800;min-width:4.2em;white-space:nowrap;letter-spacing:-.02em}
+.blue .res b,.deep .res b{color:#ffd2c4}
+.cs:not(.blue):not(.deep) .res b{color:var(--blue)}
+.quote{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.3;margin:clamp(24px,3vw,40px) 0 0;max-width:40ch;letter-spacing:-.01em}
+.blue .q,.deep .q{background:rgba(255,255,255,.14);border-color:#ffb39e;color:#fff}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.plate{grid-template-columns:1fr}.cs .head{grid-template-columns:1fr}.cs .role{text-align:left}}
+</style>
+<main id="work">
+
+<section class="band cs blue"><div class="wrap">
+  <div class="head"><div><p class="label">Case study 1</p><h2>Kelp Forest Foundation</h2></div><p class="role">Communications officer<br>2025 to present</p></div>
+  <div class="plate"><img src="img/kff-social.jpg" alt="Grid of Kelp Forest Foundation Instagram posts"><img src="img/kff-print.jpg" alt="Kelp Forest Foundation flyers and stickers at an event"><div class="bw pbw"><div class="bwbar" aria-hidden="true"><i></i><i></i><i></i><span>kelpforestfoundation.org</span></div><img src="img/kff-website.jpg" alt="Kelp Forest Foundation website homepage: Thriving kelp. Healthy oceans."></div></div>
+  <div class="cols">
+    <div><h3>The challenge</h3><p>Kelp forests line about a quarter of the world's coastlines, yet they are missing from most climate plans, funding priorities and research. The foundation's ultimate goal is to make kelp forests as widely understood as coral reefs.</p><p>KFF needed to become the credible, science-led voice on kelp, for audiences as different as ESG managers, ocean donors, policymakers and the public.</p><p>Its mission is to make kelp investable, measurable and ready to scale, closing the gap between kelp science and what markets, governments and restoration practitioners can act on.</p></div>
+    <div><h3>What I did</h3><ul>
+      <li>Built a social-first approach around the foundation's own research, general industry insights, finding ways to make lengthy, complex papers into compact and scroll-stopping content.</li>
+      <li>Made Instagram carousels the main educational format, rather than chasing viral Reels.</li>
+      <li>Ran series such as Kelp Around the World, highlighting locally led conservation initiatives across the globe, and Kelp Stories, showing the people behind it all.</li>
+      <li>Designed flyers, roll-up banners and sticker packs for the 1% for the Planet event in Amsterdam.</li>
+      <li>Maintained and optimised the foundation's WordPress website.</li>
+    </ul></div>
+    <div><h3>Results</h3><ul class="res">
+      <li><b>+29.6%</b>engagement rate</li>
+      <li><b>+76%</b>increase in CTR</li>
+      <li><b>+17.5%</b>reposts, with comments up 6.7%</li>
+      <li><b>20%</b>LinkedIn audience growth in 1 year</li>
+    </ul></div>
+  </div>
+  
+</div></section>
+
+<section class="band cs"><div class="wrap">
+  <div class="head"><div><p class="label">Case study 2</p><h2>Burgeson's</h2></div><p class="role">Social strategist at Mad Creative<br>2025 to present</p></div>
+  <div class="plate one"><img src="img/uploads/b8a6cffecbc5bead34db123bb6f72cbd.png" alt="Burgeson's social media grid with team and customer content"></div>
+  <div class="cols">
+    <div><h3>The challenge</h3><p>A family-run US home services company, 77 years in business, needed a fresh approach on social. Heating, cooling, plumbing and solar are not naturally exciting on social. The goal: stay top-of-mind, build on core brand values of trust, fairness and family values in the age of private equity takeovers. Prompt leads in seasonal and urgent windows, and stay visible without flooding feeds.</p></div>
+    <div><h3>What I did</h3><ul>
+      <li>Set the voice: friendly, clear and confident, like a trusted neighbour.</li>
+      <li>Put people first: technicians, the founding and managing family.</li>
+      <li>Timed content to seasonal triggers like blackout season, weather patterns impacted Southern California and business goals.</li>
+      <li>Find ways to adapt current trends to the context of the business.</li>
+    </ul></div>
+    <div><h3>Results</h3><ul class="res">
+      <li><b>2M+</b>impressions across social and local platforms</li>
+      <li><b>204K</b>views on top post</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band cs deep"><div class="wrap">
+  <div class="head"><div><p class="label">Case study 3</p><h2>Polycare</h2></div><p class="role">Marketing manager, in-house<br>2021 to 2023</p></div>
+  <div class="plate one"><img src="img/polycare.jpg" alt="Polycare Instagram posts and educational carousel"></div>
+  <div class="cols">
+    <div><h3>The challenge</h3><p>Polycare develops low-carbon alternatives to concrete. The technology was new, and the audience of architects, designers and developers was professional and sceptical. Social had to explain why building needs to change without sounding like greenwashing.</p><p>Starting point on IG 800 followers, grown to 5k+</p></div>
+    <div><h3>What I did</h3><ul>
+      <li>Set an educational, innovative, conversational brand voice.</li>
+      <li>Built step-by-step carousel explainers, from why the built environment must change to what alternatives exist, using hard facts like the water needed per ton of concrete.</li>
+      <li>Covered COP27, the official inauguration, the Green Building Academy and the Boisbuchet Garden House opening.</li>
+    </ul></div>
+    <div><h3>Results, over two years</h3><ul class="res">
+      
+      <li><b>+525%</b>Instagram audience</li>
+      <li><b>+166%</b>YouTube audience</li>
+      <li><b>X3</b>increase in early sales calls for factory franchise enquiries</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+.more h2,.about h2{font-size:clamp(30px,3.8vw,44px);font-weight:800;margin-bottom:clamp(20px,3vw,32px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+body.editing .card{cursor:default;transform:none}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
+.card .in{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.card .r{color:var(--ink);font-weight:600;margin-top:8px}
+.card button{margin-top:auto;align-self:flex-start;background:none;border:0;padding:14px 0 0;min-height:44px;font:600 15px "Hanken Grotesk",system-ui,sans-serif;color:var(--blue);cursor:pointer}
+.card button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.seek{background:linear-gradient(160deg,#e9c48f 0%,#d48a4e 55%,#9c4f2c 100%);color:#fff8ef;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 22px;position:relative;overflow:hidden}
+.seek::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-38%;height:75%;border-radius:50%;background:rgba(120,52,24,.35)}
+.seek::after{content:"";position:absolute;left:30%;right:-30%;bottom:-48%;height:70%;border-radius:50%;background:rgba(90,36,16,.35)}
+.seek strong,.seek small{position:relative;z-index:1}
+.seek strong{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.seek small{font-size:14px;opacity:.9;margin-top:6px}
+.card .seek{aspect-ratio:16/10;border-bottom:1px solid var(--line)}
+.track figure.seekfig{background:none;padding:clamp(12px,3vw,32px)}
+.bw{max-width:100%;max-height:100%;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.22);background:#fff}
+.bwbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#ece9e4;flex:none}
+.bwbar i{width:10px;height:10px;border-radius:50%;background:#c9c4bc}
+.bwbar i:nth-child(1){background:#ec6a5e}.bwbar i:nth-child(2){background:#f4bf4f}.bwbar i:nth-child(3){background:#61c554}
+.bwbar span{margin-left:10px;font-size:12px;color:#5b5650;background:#fff;border-radius:6px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .bw img{max-height:calc(clamp(240px,52vh,520px) - 100px);width:auto;max-width:100%;object-fit:contain;display:block}
+.track .seek{width:100%;height:100%;border-radius:0;justify-content:center;align-items:flex-start;padding:clamp(24px,6vw,72px)}
+.track .seek strong{font-size:clamp(44px,8vw,96px)}
+.track .seek small{font-size:clamp(15px,1.8vw,20px)}
+.visit{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.visit:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+
+dialog.pop{width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:auto}
+dialog.pop::backdrop{background:rgba(10,20,30,.6);backdrop-filter:blur(3px)}
+.pop .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.pop .top h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0}
+.pop .x{flex:none;width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.gal{position:relative;background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative;display:flex;align-items:center;justify-content:center;height:clamp(240px,52vh,520px)}
+.track img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.track video{max-height:100%;max-width:100%;width:100%;height:100%;background:#000}
+.track figure.vid{background:#000}
+.gnav{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;gap:12px}
+.gnav button{width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.gnav span{font-size:14px;color:var(--soft)}
+.gadd{display:none}
+body.editing .gadd{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px dashed var(--coral);background:none;color:var(--coral);font:600 14px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.rm{display:none;position:absolute;top:10px;right:10px;min-height:36px;padding:0 12px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font:600 13px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+body.editing .rm{display:block}
+.pbody{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,32px)}
+.pbody h3{font-size:17px;font-weight:700;margin:0 0 6px}
+.pbody p,.pbody ul{margin:0 0 18px;font-size:16px}
+.pbody ul{padding-left:1.1em}
+.facts{border-left:3px solid var(--blue);padding-left:18px}
+.facts dl{margin:0;display:grid;gap:12px}
+.facts dt{font-size:13px;color:var(--soft)}
+.facts dd{margin:0;font-weight:600}
+.readbtn{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--blue);color:#fff;font:600 15px "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}
+.readbtn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.reader{display:grid;gap:16px;justify-items:center;padding:0 clamp(12px,3vw,32px) clamp(20px,3vw,32px)}
+.reader[hidden]{display:none}
+.reader img{width:min(820px,100%);border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.15);background:#fff}
+@media(max-width:700px){.pbody{grid-template-columns:1fr}}
+</style>
+<section class="band more" id="more"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="grid">
+
+  <article class="card" data-p="seek"><img src="img/seek-home.jpg" alt="Seek Safaris website homepage with the headline Go looking over Namib dunes" loading="lazy" style="object-position:30% 50%"><div class="in"><h3>Seek Safaris</h3><p>Website for a Namibian tour agency</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="zayed"><img src="img/zayed-2.jpg" alt="Opening frame of the Kelp Forest Foundation application video" loading="lazy"><div class="in"><h3>Zayed Sustainability Prize application</h3><p>Funding application for the Kelp Forest Foundation: narrative and video</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="naturalist"><img src="img/naturalist.jpg" alt="The Naturalist Collection Instagram grid" loading="lazy"><div class="in"><h3>The Naturalist Collection</h3><p>Specialist tours across Africa: Instagram, Facebook and Mailchimp</p><p class="r">IG engagement 4% to 7.96%, newsletter CTR 12.4%</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="tt"><img src="img/tt-grid.jpg" alt="Trust and Travel Instagram grid" loading="lazy"><div class="in"><h3>Trust and Travel Retreats</h3><p>Writing retreats across bespoke travel destinations: Social Media Manager</p><p class="r">Engagement +13%, 5% monthly follower growth</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="paper"><img src="img/kff-paper.jpg" alt="Giant Kelp white paper pages" loading="lazy"><div class="in"><h3>Giant Kelp white paper</h3><p>With atdepth and Kelp Blue, May 2025</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="night"><img src="img/naturalist-mag.jpg" alt="Night Walks in the Namib magazine spread" loading="lazy"><div class="in"><h3>Night Walks in the Namib</h3><p>Feature in Michelangelo magazine, August 2025</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="jek"><img src="img/jek-social.jpg" alt="Social posts for Barco, Seacore and Chrismanns" loading="lazy"><div class="in"><h3>Barco, Seacore, Chrismanns</h3><p>Social copy for Jam en Kaas Studio (design by the studio)</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="seacore"><img src="img/seacore.jpg" alt="Seacore website pages" loading="lazy"><div class="in"><h3>Seacore website</h3><p>Website copy for a Namibian seafood market</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="heal"><img src="img/heal.jpg" alt="Heal Health magazine" loading="lazy"><div class="in"><h3>Heal Health magazine</h3><p>Copy and naming for a seasonal print magazine</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="namonline"><img src="img/namonline.jpg" alt="NamOnline campaign materials" loading="lazy"><div class="in"><h3>NamOnline campaign</h3><p>Campaign concept and promotional copy</p><button type="button">View project →</button></div></article>
+  <article class="card" data-p="pottery"><img src="img/pottery.jpg" alt="Pottery Association of Namibia newsletter and creative brief" loading="lazy"><div class="in"><h3>Pottery Association of Namibia</h3><p>2025 social media, flyer design, newsletters, creative briefs and exhibition promotion</p><button type="button">View project →</button></div></article>
+
+  </div>
+</div></section>
+
+<dialog class="pop" id="p-zayed" aria-labelledby="h-zayed">
+  <div class="top"><h2 id="h-zayed">Zayed Sustainability Prize application</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="zayed"><div class="track"><figure class="vid"><video src="img/zayed.mp4" poster="img/zayed-2.jpg" controls="" playsinline="" preload="metadata"></video></figure><figure><img src="img/zayed-31.jpg" alt="Video frame: kelp covers around 25% of the world's coastlines"></figure><figure><img src="img/zayed-67.jpg" alt="Video frame: contribution to the first Gold Standard carbon credit methodology for kelp"></figure><figure><img src="img/zayed-87.jpg" alt="Video frame: demonstration projects pipeline map"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>A funding application to the Zayed Sustainability Prize for the Kelp Forest Foundation, with a two-minute video at its heart. The story moves from what kelp forests do and what we are losing, to what KFF has already achieved and where it will deploy kelp reefs next.</p>
+      <h3>What I did</h3><ul><li>Wrote the application narrative.</li><li>Edited the video, combining underwater and drone footage, fieldwork and data slides into one story.</li><li>Built the story around a simple idea: "We don't need to reinvent nature's solutions."</li></ul>
+      </div>
+    <aside class="facts"><dl><div><dt>Client</dt><dd>Kelp Forest Foundation</dd></div><div><dt>Role</dt><dd>Narrative and video editing</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>Format</dt><dd>2-minute video to explain the foundation's work &amp; goals</dd></div></dl></aside>
+  </div>
+</dialog>
+
+<dialog class="pop" id="p-naturalist" aria-labelledby="h-naturalist">
+  <div class="top"><h2 id="h-naturalist">The Naturalist Collection</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="naturalist"><div class="track"><figure><img src="img/naturalist.jpg" alt="Instagram grid"></figure><figure><img src="img/naturalist-mag.jpg" alt="Night Walks magazine feature"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>The Naturalist Collection offers specialist tours through the natural world, helping people spot, identify and appreciate species across Africa.</p>
+      <h3>What I did</h3><ul><li>Ran Instagram, Facebook and the Mailchimp newsletter in an expert yet friendly, approachable and passionate voice.</li></ul>
+      <h3>Results</h3><ul><li>Instagram engagement up from 4% to 7.96%</li><li>Newsletter click-through rate averaging 12.4%</li></ul></div>
+    <aside class="facts"><dl><div><dt>Role</dt><dd>Marketing and administration, in-house</dd></div><div><dt>When</dt><dd>2025 to 2026</dd></div><div><dt>Audience</dt><dd>Naturalists, birders, conservationists, photographers, slow travellers</dd></div><div><dt>Channels</dt><dd>Instagram, Facebook, Mailchimp</dd></div></dl></aside>
+  </div>
+</dialog>
+
+<dialog class="pop" id="p-tt" aria-labelledby="h-tt">
+  <div class="top"><h2 id="h-tt">Trust and Travel Retreats</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="tt"><div class="track"><figure><img src="img/tt-grid.jpg" alt="Trust and Travel Instagram grid"></figure><figure><img src="img/tt-stories.jpg" alt="Retreat story designs for Sicily and Portugal"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>Trust and Travel combines writing retreats with bespoke travel destinations, such as Sicily and Portugal, for writers who want a supportive place to create and connect.</p>
+      <h3>What I did</h3><ul><li>Developed and ran a cohesive social media strategy with an aspirational, enriching voice.</li><li>Designed promotional story assets for each retreat: location, who should join, the hosts and the inspiration.</li></ul>
+      <h3>Results</h3><ul><li>Engagement up 13%</li><li>averaging 5% monthly growth in 2023</li></ul></div>
+    <aside class="facts"><dl><div><dt>Role</dt><dd>Social media manager, freelance</dd></div><div><dt>When</dt><dd>2021 to 2024</dd></div><div><dt>Audience</dt><dd>Aspiring and established women writers, journalists and poets, 25 +</dd></div><div><dt>Channels</dt><dd>Instagram</dd></div></dl></aside>
+  </div>
+</dialog>
+
+<dialog class="pop" id="p-paper" aria-labelledby="h-paper">
+  <div class="top"><h2 id="h-paper">Giant Kelp white paper</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="paper"><div class="track"><figure><img src="img/wp/p01.jpg" alt="White paper page 1"></figure><figure><img src="img/wp/p03.jpg" alt="White paper page 3"></figure><figure><img src="img/wp/p04.jpg" alt="White paper page 4"></figure><figure><img src="img/wp/p06.jpg" alt="White paper page 6"></figure><figure><img src="img/wp/p07.jpg" alt="White paper page 7"></figure><figure><img src="img/wp/p11.jpg" alt="White paper page 11"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>Giant Kelp: A Validated Marine Carbon Dioxide Removal Pathway, presented by atdepth, Kelp Blue and the Kelp Forest Foundation in May 2025. It sets out a breakthrough in measuring, reporting and verifying kelp-based carbon removal, with Kelp Blue's farm near Lüderitz, Namibia, as the case study.</p>
+      <h3>Key findings</h3><ul><li>Kelp cultivation is established as a verified carbon dioxide removal pathway with multi-century permanence.</li><li>Kelp Blue's Namibian farm removed 150 tons of CO₂ from the atmosphere in 2024.</li><li>The method separates harvested biomass from carbon that enters permanent sequestration, so farms can sell products and carbon removal without double-counting.</li></ul>
+      <h3>What I did</h3><ul><li>Design and layout</li></ul>
+      <div><button type="button" class="readbtn" aria-expanded="false" data-label="Read the full white paper (18 pages)">Read the full white paper (18 pages)</button></div></div>
+    <aside class="facts"><dl><div><dt>Client</dt><dd>Kelp Forest Foundation</dd></div><div><dt>Partners</dt><dd>atdepth, Kelp Blue</dd></div><div><dt>Published</dt><dd>May 2025</dd></div><div><dt>Format</dt><dd>White paper, 18 pages</dd></div></dl></aside>
+  </div>
+  <div class="reader" hidden=""><img src="img/wp/p01.jpg" alt="Page 1 of 18" loading="lazy"><img src="img/wp/p02.jpg" alt="Page 2 of 18" loading="lazy"><img src="img/wp/p03.jpg" alt="Page 3 of 18" loading="lazy"><img src="img/wp/p04.jpg" alt="Page 4 of 18" loading="lazy"><img src="img/wp/p05.jpg" alt="Page 5 of 18" loading="lazy"><img src="img/wp/p06.jpg" alt="Page 6 of 18" loading="lazy"><img src="img/wp/p07.jpg" alt="Page 7 of 18" loading="lazy"><img src="img/wp/p08.jpg" alt="Page 8 of 18" loading="lazy"><img src="img/wp/p09.jpg" alt="Page 9 of 18" loading="lazy"><img src="img/wp/p10.jpg" alt="Page 10 of 18" loading="lazy"><img src="img/wp/p11.jpg" alt="Page 11 of 18" loading="lazy"><img src="img/wp/p12.jpg" alt="Page 12 of 18" loading="lazy"><img src="img/wp/p13.jpg" alt="Page 13 of 18" loading="lazy"><img src="img/wp/p14.jpg" alt="Page 14 of 18" loading="lazy"><img src="img/wp/p15.jpg" alt="Page 15 of 18" loading="lazy"><img src="img/wp/p16.jpg" alt="Page 16 of 18" loading="lazy"><img src="img/wp/p17.jpg" alt="Page 17 of 18" loading="lazy"><img src="img/wp/p18.jpg" alt="Page 18 of 18" loading="lazy"></div>
+</dialog>
+
+<dialog class="pop" id="p-night" aria-labelledby="h-night">
+  <div class="top"><h2 id="h-night">Night Walks in the Namib</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="night"><div class="track"><figure><img src="img/mag/p1.jpg" alt="Magazine page 50"></figure><figure><img src="img/mag/p2.jpg" alt="Magazine page 51"></figure><figure><img src="img/mag/p3.jpg" alt="Magazine page 52"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>A three-page travel feature in Michelangelo magazine introducing The Naturalist Collection's night walks. Guests explore the Namib's gravel plains after dark, using moonlight and UV torches to spot geckos, scorpions, spiders and gerbils, including endemic species such as Koch's barking gecko.</p>
+      <h3>What I did</h3><ul><li>Writing the copy, pitching the story, coordinating with the editor</li></ul>
+      <div><button type="button" class="readbtn" aria-expanded="false" data-label="Read the full article (3 pages)">Read the full article (3 pages)</button></div></div>
+    <aside class="facts"><dl><div><dt>Client</dt><dd>The Naturalist Collection</dd></div><div><dt>Publication</dt><dd>Michelangelo magazine, Travel section</dd></div><div><dt>Issue</dt><dd>August 2025, pages 50 to 52</dd></div><div><dt>Credits</dt><dd>Edited by Anne Schauffer, photographs by Chantelle Bosch</dd></div></dl></aside>
+  </div>
+  <div class="reader" hidden=""><img src="img/mag/p1.jpg" alt="Page 1 of 3" loading="lazy"><img src="img/mag/p2.jpg" alt="Page 2 of 3" loading="lazy"><img src="img/mag/p3.jpg" alt="Page 3 of 3" loading="lazy"></div>
+</dialog>
+
+<dialog class="pop" id="p-jek" aria-labelledby="h-jek">
+  <div class="top"><h2 id="h-jek">Barco, Seacore, Chrismanns</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="jek"><div class="track"><figure><img src="img/jek-social.jpg" alt="Social posts for Barco packaging and Seacore"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>Social media copy for three Namibian brands, written for Jam en Kaas Studio: Barco (food packaging), Seacore (seafood market) and Chrismanns Bakery.</p>
+      <h3>What I did</h3><ul><li>Wrote social copy and headlines for product launches, specials and recipes.</li><li>Concepts and content calendar planning</li></ul></div>
+    <aside class="facts"><dl><div><dt>Role</dt><dd>Freelance copywriter</dd></div><div><dt>When</dt><dd>2023 to 2025</dd></div><div><dt>Design</dt><dd>Jam en Kaas Studio</dd></div></dl></aside>
+  </div>
+</dialog>
+
+<dialog class="pop" id="p-seacore" aria-labelledby="h-seacore">
+  <div class="top"><h2 id="h-seacore">Seacore website</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="seacore"><div class="track"><figure><img src="img/seacore.jpg" alt="Seacore Food Market website pages"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>Website copy for Seacore Food Market in Swakopmund, which brings local seafood to retail shoppers at close to wholesale prices.</p>
+      <h3>What I did</h3><ul><li>Wrote the website copy, including the headlines "A catch for everyone" and "Local seafood, local prices".</li></ul></div>
+    <aside class="facts"><dl><div><dt>Role</dt><dd>Copywriter</dd></div><div><dt>Client</dt><dd>Seacore Food Market</dd></div><div><dt>Format</dt><dd>Website</dd></div></dl></aside>
+  </div>
+</dialog>
+
+<dialog class="pop" id="p-heal" aria-labelledby="h-heal">
+  <div class="top"><h2 id="h-heal">Heal Health magazine</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="heal"><div class="track"><figure><img src="img/heal.jpg" alt="Words of Wellness magazine cover and pages"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>Words of Wellness, a seasonal health and lifestyle print magazine for Heal Health Warehouse in Namibia.</p>
+      <h3>What I did</h3><ul><li>Named the publication and wrote key articles as a ghostwriter</li></ul></div>
+    <aside class="facts"><dl><div><dt>Role</dt><dd>Copy and naming</dd></div><div><dt>Design</dt><dd>Jam en Kaas Studio</dd></div><div><dt>Format</dt><dd>Print magazine</dd></div></dl></aside>
+  </div>
+</dialog>
+
+<dialog class="pop" id="p-namonline" aria-labelledby="h-namonline">
+  <div class="top"><h2 id="h-namonline">NamOnline campaign</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="namonline"><div class="track"><figure><img src="img/namonline.jpg" alt="Scent with Love banners, Summer Scents spread and gift tags"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>A campaign concept and promotional copy for NamOnline, one of Namibia's first online shops.</p>
+      <h3>What I did</h3><ul><li>Co-developed the seasonal campaign concept for launch of NamOnline online shop</li></ul></div>
+    <aside class="facts"><dl><div><dt>Role</dt><dd>Concept and copy</dd></div><div><dt>Design</dt><dd>Jam en Kaas Studio</dd></div><div><dt>Format</dt><dd>In store - Banners, print, packaging</dd></div></dl></aside>
+  </div>
+</dialog>
+
+<dialog class="pop" id="p-pottery" aria-labelledby="h-pottery">
+  <div class="top"><h2 id="h-pottery">Pottery Association of Namibia</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="pottery"><div class="track"><figure class="vid"><video src="img/pottery-expo.mp4" poster="img/pottery-expo.jpg" controls="" playsinline="" preload="metadata"></video></figure><figure><img src="img/pottery.jpg" alt="PAN 2025 newsletter and Shapes of the Current creative brief"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>Communications for the Pottery Association of Namibia in 2025, including the annual newsletter and the Shapes of the Current creative brief for artists.</p>
+      <h3>What I did</h3><ul><li>Social media, flyer design, newsletters and creative briefs for artists.</li><li>Promoted the association's 2025 exhibition.</li></ul>
+      <h3>Results</h3><ul><li>Around 150 guests attended the exhibition.</li><li>Around three quarters of the artworks sold.</li></ul></div>
+    <aside class="facts"><dl><div><dt>Client</dt><dd>Pottery Association of Namibia</dd></div><div><dt>When</dt><dd>2025</dd></div><div><dt>Formats</dt><dd>Social, flyers, newsletter, creative brief, exhibition promotion</dd></div></dl></aside>
+  </div>
+</dialog>
+
+<dialog class="pop" id="p-seek" aria-labelledby="h-seek">
+  <div class="top"><h2 id="h-seek">Seek Safaris</h2><button class="x" type="button" aria-label="Close">×</button></div>
+  <div class="gal" data-g="seek"><div class="track"><figure class="seekfig"><div class="bw"><div class="bwbar" aria-hidden="true"><i></i><i></i><i></i><span>seeksafaris.netlify.app</span></div><img src="img/seek-home.jpg" alt="Seek Safaris website homepage with the headline Go looking over Namib dunes"></div></figure><figure><img src="img/uploads/f1556cadf9ac6f60555941c187282337.png" alt="Project image"></figure></div><div class="gnav"><button type="button" class="pv" aria-label="Previous image">←</button><span></span><button type="button" class="gadd">+ Add picture</button><button type="button" class="nx" aria-label="Next image">→</button></div></div>
+  <div class="pbody">
+    <div><h3>Overview</h3><p>Seek Safaris is a family-run tour agency planning self-drive, guided and tailor-made journeys through Namibia.</p>
+      <h3>What I did</h3><ul><li>Logo design, naming, copywriting, &amp; building the site</li></ul>
+      <div><a class="visit" href="https://seeksafaris.netlify.app" target="_blank" rel="noopener">Visit the website →</a></div></div>
+    <aside class="facts"><dl><div><dt>Client</dt><dd>Seek Safaris</dd></div><div><dt>Role</dt><dd>Co-founder</dd></div><div><dt>Format</dt><dd>Website</dd></div></dl></aside>
+  </div>
+</dialog>
+
+<style>
+.about{background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.about .wrap{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.about .side{display:grid;gap:18px}
+.about .side h3{font-size:15px;font-weight:700;margin:4px 0 -8px;color:var(--soft)}
+.about img{border-radius:8px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.about p{max-width:62ch;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:14px}
+.cvrow{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cvbtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:background .2s}
+.cvbtn:hover{background:var(--deep)}
+.cvbtn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.cvbtn svg{width:18px;height:18px;flex:none}
+#cvmsg{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.about .wrap{grid-template-columns:1fr}.about img{max-width:300px}.about .side{max-width:420px}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div class="side">
+    <img src="img/me.jpg" alt="Portrait of Maxine Mathias">
+    <h3>Core competencies</h3>
+    <ul class="tags"><li>Social strategy</li><li>Content creation</li><li>Copywriting</li><li>Newsletters</li><li>Design for social and print</li><li>Analytics</li></ul>
+  </div>
+  <div>
+    <h2>Hi, I'm Max.</h2>
+    <p>I'm a digital communications specialist based in Cologne. I studied a BA in Marketing Communications in South Africa, interned at agencies like Ogilvy Namibia and HeimatTBWA\ Düsseldorf. Over the last 5 years, I have gained work experience across several different industries, countries and organisations.</p>
+    <p>I'm a native English speaker (B2 German) pairing strategy, design with hands-on delivery and execution.</p>
+    <div class="cvrow"><a class="cvbtn" id="cvbtn" href="Maxine_Mathias_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg>Download my CV (PDF)</a><span id="cvmsg" role="status"></span></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--blue);color:#fff}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
+footer h2{font-size:clamp(34px,4.6vw,56px);font-weight:800}
+footer dl{margin:0;display:grid;gap:14px}
+footer dt{font-size:14px;opacity:.75}
+footer dd{margin:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+footer .fine{grid-column:1/-1;font-size:14px;opacity:.7;border-top:1px solid rgba(255,255,255,.25);padding-top:18px;margin:12px 0 0}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Reach me here.</h2>
+  <dl>
+    <div><dt>Email</dt><dd><a href="mailto:maxine.mathias97@gmail.com">maxine.mathias97@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/maxine-mathias">www.linkedin.com/in/maxine-mathias</a></dd></div>
+  </dl>
+  <p class="fine">Maxine Mathias. Communications and social media, Cologne.</p>
+</div></footer>
+
+<style>
+.ebar{position:fixed;right:16px;bottom:16px;z-index:20;display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px)}
+.ebar.on{display:flex}
+.ebar button{font:600 15px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:0;cursor:pointer;background:var(--ink);color:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ebar button.pri{background:var(--coral);color:#fff}
+.ebar button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ebar .msg{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+.ebar .msg:empty{display:none}
+body.editing [data-k]{outline:1.5px dashed color-mix(in srgb,var(--coral) 70%,transparent);outline-offset:3px;cursor:text}
+body.editing img[data-k]{cursor:pointer}
+body.editing img[data-k]:hover{outline:3px solid var(--coral)}
+body.editing [data-k]:focus{outline:2px solid var(--coral)}
+</style>
+<div class="ebar" id="ebar"><span class="msg" id="emsg" role="status"></span><button id="eCancel" hidden="">Cancel</button><button id="eSave" class="pri" hidden="">Save changes</button><button id="eToggle">Edit page</button></div>
+<input type="file" id="eFile" accept="image/*" hidden="">
+<script type="application/json" id="edits">{"t":{},"i":{},"g":{}}</script>
+
+<script>
+const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+{
+/* ---- Project pop-ups ---- */
+const openPop=id=>{const d=document.getElementById('p-'+id);if(d&&d.showModal){d.showModal();upd(d.querySelector('.gal'))}};
+for(const c of document.querySelectorAll('.card')){
+  c.addEventListener('click',e=>{
+    const btn=e.target.closest('button');
+    if(document.body.classList.contains('editing')&&!btn)return;
+    openPop(c.dataset.p);
+  });
+}
+for(const d of document.querySelectorAll('dialog.pop')){
+  d.querySelector('.x').addEventListener('click',()=>d.close());
+  d.addEventListener('close',()=>{for(const v of d.querySelectorAll('video'))v.pause()});
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+}
+const upd=g=>{
+  if(!g)return;const t=g.querySelector('.track'),n=t.children.length,i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));
+  g.querySelector('.gnav span').textContent=n>1?`${Math.min(i+1,n)} of ${n}`:'';
+  g.querySelector('.pv').hidden=n<2;g.querySelector('.nx').hidden=n<2;
+};
+const go=(g,dir)=>{const t=g.querySelector('.track');t.scrollBy({left:dir*t.clientWidth,behavior:'smooth'})};
+for(const g of document.querySelectorAll('.gal')){
+  g.querySelector('.pv').addEventListener('click',()=>go(g,-1));
+  g.querySelector('.nx').addEventListener('click',()=>go(g,1));
+  g.querySelector('.track').addEventListener('scroll',()=>{upd(g);const t=g.querySelector('.track');for(const v of t.querySelectorAll('video'))if(Math.abs(v.closest('figure').offsetLeft-t.scrollLeft)>t.clientWidth/2)v.pause()},{passive:true});
+  upd(g);
+}
+document.addEventListener('keydown',e=>{
+  const d=document.querySelector('dialog.pop[open]');if(!d||e.target.isContentEditable)return;
+  const g=d.querySelector('.gal');if(e.key==='ArrowLeft')go(g,-1);if(e.key==='ArrowRight')go(g,1);
+});
+
+for(const rb of document.querySelectorAll('.readbtn'))rb.addEventListener('click',()=>{const r=rb.closest('dialog').querySelector('.reader');r.hidden=!r.hidden;rb.setAttribute('aria-expanded',String(!r.hidden));rb.textContent=r.hidden?rb.dataset.label:'Hide';if(!r.hidden)r.scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* ---- In-page editing for the owner ---- */
+/* Every editable element gets a key from its own original content, so later layout changes never move an edit onto the wrong element. */
+const stripTheme=s=>s.replace(/<html([^>]*?)\sdata-theme="[^"]*"/,'<html$1');
+const store=document.getElementById('edits');
+const storeRaw=store.textContent;
+let SRC=stripTheme(SRC0);
+fetch('index.html',{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{
+  if(!t)return;
+  const m=t.match(/<script type="application\/json" id="edits">([\s\S]*?)<\/script>/);
+  if(m&&m[1]===storeRaw)SRC=t;
+}).catch(()=>{});
+let saved={t:{},i:{},g:{}};
+try{const j=JSON.parse(storeRaw);saved={t:j.t||{},i:j.i||{},g:j.g||{}}}catch(e){}
+const OK={B:1,STRONG:1,EM:1,I:1,SPAN:1,A:1,BR:1};
+const clean=html=>{
+  const box=document.createElement('div');box.innerHTML=html;
+  const walk=n=>{
+    for(const c of [...n.childNodes]){
+      if(c.nodeType===3)continue;
+      if(c.nodeType!==1){c.remove();continue}
+      walk(c);
+      if(!OK[c.tagName]){
+        const frag=document.createDocumentFragment();
+        if(c.tagName==='DIV'||c.tagName==='P')frag.append(document.createElement('br'));
+        frag.append(...c.childNodes);c.replaceWith(frag);continue;
+      }
+      for(const a of [...c.attributes]){
+        const keep=(a.name==='class'&&a.value==='r')||(a.name==='href'&&/^(https:|mailto:)/.test(a.value));
+        if(!keep)c.removeAttribute(a.name);
+      }
+      if(c.tagName==='SPAN'&&!c.attributes.length)c.replaceWith(...c.childNodes);
+    }
+  };
+  walk(box);return box.innerHTML.replace(/^(<br>)+|(<br>)+$/g,'').replace(/&nbsp;/g,' ').trim();
+};
+const isBlank=html=>{const b=document.createElement('div');b.innerHTML=html;return !b.textContent.replace(/ /g,' ').trim()};
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const keyer=()=>{const seen={};return s=>{const h=hash(s.replace(/\s+/g,' ').trim());seen[h]=(seen[h]||0)+1;return h+'_'+seen[h]}};
+const tidy=el=>{
+  const p=el.parentElement;
+  if(el.tagName==='DD'||el.tagName==='DT'){const row=el.closest('dl>div');if(row){row.remove();return}}
+  el.remove();
+  if(p&&p.tagName==='UL'&&!p.querySelector('li')){const h=p.previousElementSibling;if(h&&h.tagName==='H3')h.remove();p.remove()}
+};
+const cand=[...document.querySelectorAll('nav b,h1,h2,h3,p,li,dt,dd,.stats strong,.stats span')].filter(el=>!el.closest('.ebar,nav ul'));
+const cset=new Set(cand);
+const texts=cand.filter(el=>{let p=el.parentElement;while(p){if(cset.has(p))return false;p=p.parentElement}return true});
+const tk=keyer();
+texts.forEach(el=>{el.dataset.k='t'+tk(el.innerHTML)});
+for(const el of texts){const v=saved.t[el.dataset.k];if(v==null)continue;if(isBlank(v))tidy(el);else el.innerHTML=clean(v)}
+const live=()=>texts.filter(el=>el.isConnected);
+const okSrc=s=>typeof s==='string'&&(/^\/_blob\/[\w-]+$/.test(s)||/^img\/[\w.\/-]+$/.test(s));
+const imgs=[...document.querySelectorAll('img')].filter(el=>!el.closest('.reader'));
+const ik=keyer();
+imgs.forEach(el=>{el.dataset.k='i'+ik(el.getAttribute('src')||'');const s=saved.i[el.dataset.k];if(okSrc(s))el.src=s});
+
+/* extra gallery pictures added by the owner */
+let gx={};for(const k in saved.g)gx[k]=(saved.g[k]||[]).filter(okSrc);
+const addFig=(g,src)=>{
+  const f=document.createElement('figure');f.dataset.added='1';
+  const im=document.createElement('img');im.src=src;im.alt='Project image';
+  const rm=document.createElement('button');rm.type='button';rm.className='rm';rm.textContent='Remove';
+  rm.addEventListener('click',e=>{e.stopPropagation();const id=g.dataset.g;gx[id]=(gx[id]||[]).filter(s=>s!==src);f.remove();dirtyG=true;upd(g)});
+  f.append(im,rm);g.querySelector('.track').append(f);upd(g);
+};
+for(const g of document.querySelectorAll('.gal'))for(const s of gx[g.dataset.g]||[])addFig(g,s);
+
+const bar=document.getElementById('ebar'),msg=document.getElementById('emsg'),tog=document.getElementById('eToggle'),sv=document.getElementById('eSave'),cn=document.getElementById('eCancel'),file=document.getElementById('eFile');
+let assets=null,art=null,editing=false,dirty={t:{},i:{}},dirtyG=false,target=null,addTo=null;
+const say=t=>{msg.textContent=t};
+const count=()=>Object.keys(dirty.t).length+Object.keys(dirty.i).length+(dirtyG?1:0);
+const setEdit=on=>{
+  editing=on;document.body.classList.toggle('editing',on);
+  live().forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});
+  tog.hidden=on;sv.hidden=!on;cn.hidden=!on;
+  say(on?'Click any text to edit it. Delete all of a line to remove it. Click a picture to replace it.':'');
+};
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-k]');if(editing&&el){dirty.t[el.dataset.k]=1;say(count()+' unsaved change'+(count()>1?'s':'')+'. Click Save changes.')}});
+document.addEventListener('paste',e=>{if(!editing||!e.target.closest('[data-k]'))return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,t)});
+document.addEventListener('click',e=>{
+  if(!editing)return;
+  const a=e.target.closest('a');if(a&&a.closest('[data-k]'))e.preventDefault();
+  const im=e.target.closest('img[data-k]');if(im){target=im;addTo=null;file.value='';file.click()}
+});
+for(const b of document.querySelectorAll('.gadd'))b.addEventListener('click',()=>{addTo=b.closest('.gal');target=null;file.value='';file.click()});
+file.addEventListener('change',async()=>{
+  const f=file.files[0];if(!f||!assets||(!target&&!addTo))return;
+  say('Uploading picture...');
+  try{
+    const r=await assets.upload(f),src='/_blob/'+r.id;
+    if(addTo){const id=addTo.dataset.g;(gx[id]=gx[id]||[]).push(src);addFig(addTo,src);dirtyG=true;say('Picture added. Click Save changes to keep it.')}
+    else{target.src=r.url;dirty.i[target.dataset.k]=src;say('Picture replaced. Click Save changes to keep it.')}
+  }catch(err){say('That picture could not be uploaded. Try a JPEG or PNG under 20 MB.')}
+});
+tog.addEventListener('click',()=>setEdit(true));
+cn.addEventListener('click',()=>location.reload());
+sv.addEventListener('click',async()=>{
+  if(!art){say('Saving is not available here. Open the page on claude.ai to edit it.');return}
+  if(!count()){say('No changes to save.');return}
+  const next={t:{...saved.t},i:{...saved.i},g:gx};
+  for(const k in dirty.t){const el=document.querySelector(`[data-k="${k}"]`);if(!el)continue;next.t[k]=isBlank(el.innerHTML)?'':clean(el.innerHTML)}
+  for(const k in dirty.i)next.i[k]=dirty.i[k];
+  const json=JSON.stringify(next).replace(/</g,'\\u003c');
+  const out=SRC.replace(/<script type="application\/json" id="edits">[\s\S]*?<\/script>/,()=>`<script type="application/json" id="edits">${json}<\/script>`);
+  sv.disabled=true;say('Saving...');
+  try{await art.publish(out);say('Saved.')}
+  catch(err){sv.disabled=false;const c=String(err&&(err.code||err.message)||err);say(/conflict/i.test(c)?'The page was updated elsewhere, so it reloaded. Please redo this edit and save again.':'Could not save: '+c)}
+});
+{
+  const cb=document.getElementById('cvbtn'),cm=document.getElementById('cvmsg');
+  let dl=null,cvBlob=null;
+  if(window.claude&&window.claude.use)window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{});
+  fetch(cb.getAttribute('href')).then(r=>r.ok?r.blob():null).then(b=>{cvBlob=b}).catch(()=>{});
+  cb.addEventListener('click',async e=>{
+    if(editing){e.preventDefault();return}
+    if(!dl||!cvBlob)return;
+    e.preventDefault();cm.textContent='';
+    try{await dl.save({filename:'Maxine_Mathias_CV.pdf',data:cvBlob})}
+    catch(err){if(!err||err.code!=='declined')cm.textContent='The download could not start here. Email maxine.mathias97@gmail.com for a copy.'}
+  });
+}
+/* ---- Owner-only: export the whole site as a .zip for hosting elsewhere ---- */
+{
+  const ex=document.createElement('button');ex.type='button';ex.id='eExport';ex.textContent='Export website (.zip)';
+  bar.insertBefore(ex,tog);
+  const loadZip=()=>window.JSZip?Promise.resolve(window.JSZip):new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>ok(window.JSZip);s.onerror=no;document.head.append(s)});
+  const extFor=t=>({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','application/pdf':'pdf'}[(t||'').split(';')[0]]||'bin');
+  ex.addEventListener('click',async()=>{
+    if(editing){say('Save or cancel your edits before exporting.');return}
+    ex.disabled=true;
+    try{
+      const dlns=await (window.claude&&window.claude.use?window.claude.use('downloads'):null);
+      if(!dlns){say('Exporting is not available here.');ex.disabled=false;return}
+      say('Preparing export...');
+      const JSZip=await loadZip();
+      const text=await fetch('index.html',{cache:'no-store'}).then(r=>r.text());
+      const doc=new DOMParser().parseFromString(text,'text/html');
+      const st=doc.getElementById('edits');let ed={t:{},i:{},g:{}};
+      try{const j=JSON.parse(st.textContent);ed={t:j.t||{},i:j.i||{},g:j.g||{}}}catch(e){}
+      const cd=[...doc.querySelectorAll('nav b,h1,h2,h3,p,li,dt,dd,.stats strong,.stats span')].filter(el=>!el.closest('.ebar,nav ul'));
+      const cs=new Set(cd);
+      const tx=cd.filter(el=>{let p=el.parentElement;while(p){if(cs.has(p))return false;p=p.parentElement}return true});
+      const k1=keyer();const keys=tx.map(el=>'t'+k1(el.innerHTML));
+      tx.forEach((el,n)=>{const v=ed.t[keys[n]];if(v==null)return;if(isBlank(v))tidy(el);else el.innerHTML=clean(v)});
+      const k2=keyer();
+      [...doc.querySelectorAll('img')].filter(el=>!el.closest('.reader')).forEach(el=>{const k='i'+k2(el.getAttribute('src')||'');if(okSrc(ed.i[k]))el.setAttribute('src',ed.i[k])});
+      for(const g of doc.querySelectorAll('.gal'))for(const s of (ed.g[g.dataset.g]||[]).filter(okSrc)){const f=doc.createElement('figure'),im=doc.createElement('img');im.setAttribute('src',s);im.setAttribute('alt','Project image');f.append(im);g.querySelector('.track').append(f)}
+      st.textContent='{"t":{},"i":{},"g":{}}';
+      const zip=new JSZip(),seen={};
+      const files=[];
+      for(const el of doc.querySelectorAll('[src],[poster],a[href]'))for(const a of ['src','poster','href']){
+        const v=el.getAttribute(a);if(!v||/^(https?:|mailto:|#|data:)/.test(v))continue;
+        files.push([el,a,v]);
+      }
+      let done=0;
+      for(const [el,a,v] of files){
+        if(!seen[v]){
+          const r=await fetch(v);if(!r.ok)throw new Error('Could not fetch '+v);
+          const b=await r.blob();
+          let path=v.replace(/^\//,'');
+          if(v.startsWith('/_blob/'))path='img/uploads/'+v.split('/').pop()+'.'+extFor(r.headers.get('content-type')||b.type);
+          zip.file(path,b);seen[v]=path;
+          say('Preparing export... '+(++done)+' files');
+        }
+        el.setAttribute(a,seen[v]);
+      }
+      zip.file('index.html','<!DOCTYPE html>\n'+doc.documentElement.outerHTML.replace(/<html([^>]*?)\sdata-theme="[^"]*"/,'<html$1'));
+      zip.file('.nojekyll','');
+      zip.file('README.md','# Maxine Mathias portfolio\n\nUpload everything in this folder (not the folder itself) to a public GitHub repository named YOURUSERNAME.github.io, then turn on Settings > Pages > Deploy from a branch > main > / (root).\n');
+      say('Compressing...');
+      const out=await zip.generateAsync({type:'blob'});
+      await dlns.save({filename:'maxine-portfolio.zip',data:out});
+      say('Export saved.');
+    }catch(err){
+      say(err&&err.code==='declined'?'Export cancelled.':'Export failed: '+String(err&&(err.message||err.code)||err));
+    }
+    ex.disabled=false;
+  });
+}
+const C=window.claude;
+if(C&&C.use){
+  Promise.all([C.use('assets'),C.use('artifact')]).then(([a,b])=>{assets=a;art=b;if(b)bar.classList.add('on')}).catch(()=>{});
+}
+}
+</script>
+
+
+</body></html>
